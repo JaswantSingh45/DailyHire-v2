@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Workers – DailyHire</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-brand"><div class="logo-icon">⚡</div> DailyHire</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#categories">Services</a></li>
+      <li><a href="explore.html" style="color:var(--accent-neon)">Find Workers</a></li>
+      <li><a href="../index.html#how-it-works">How It Works</a></li>
+    </ul>
+    <div class="nav-actions" id="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Sign Up Free</a>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">Home</a>
+  <a href="explore.html">Find Workers</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+</div>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Find <span class="gradient-text">Skilled Workers</span></h1>
+    <p>Browse verified professionals available near you</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <!-- Search & Filters -->
+    <div style="margin-bottom:2rem">
+      <div class="search-bar" style="max-width:100%;margin-bottom:1.25rem">
+        <span style="font-size:1.1rem">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by name, skill, or profession…" />
+        <button class="btn btn-primary" onclick="loadWorkers()">Search</button>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div class="filter-pills" id="category-pills">
+          <button class="pill active" data-cat="all">All</button>
+          <button class="pill" data-cat="plumber">🔧 Plumber</button>
+          <button class="pill" data-cat="electrician">⚡ Electrician</button>
+          <button class="pill" data-cat="carpenter">🪵 Carpenter</button>
+          <button class="pill" data-cat="cleaner">🧹 Cleaner</button>
+          <button class="pill" data-cat="painter">🎨 Painter</button>
+          <button class="pill" data-cat="driver">🚗 Driver</button>
+          <button class="pill" data-cat="cook">👨‍🍳 Cook</button>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:center">
+          <label style="display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--text-secondary);cursor:pointer">
+            <input type="checkbox" id="available-only" onchange="loadWorkers()" /> Available Only
+          </label>
+          <select class="form-select" id="sort-by" style="width:auto;padding:.5rem 1rem" onchange="loadWorkers()">
+            <option value="rating">Sort: Rating</option>
+            <option value="price">Sort: Price</option>
+            <option value="jobs">Sort: Jobs Done</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Suggestion Panel (shown when worker is busy) -->
+    <div id="ai-panel" class="hidden">
+      <div class="ai-suggestion-box">
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <div class="ai-title">AI Worker Assistant</div>
+            <div class="ai-subtitle" id="ai-subtitle">Finding alternatives…</div>
+          </div>
+          <button onclick="document.getElementById('ai-panel').classList.add('hidden')" class="btn btn-ghost btn-sm" style="margin-left:auto">✕ Close</button>
+        </div>
+        <div id="ai-tips-list">
+          <div class="ai-loading"><div class="ai-spinner"></div> Analyzing…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workers Grid -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+      <div style="font-size:.9rem;color:var(--text-muted)" id="result-count">Loading workers…</div>
+    </div>
+    <div class="workers-grid" id="workers-grid">
+      <div class="loader-wrap" style="grid-column:1/-1"><div class="loader"></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast-container"></div>
+<script src="../js/app.js"></script>
+<script>
+  let activeCategory = 'all';
+
+  // Category pill clicks
+  document.getElementById('category-pills').addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeCategory = pill.dataset.cat;
+    loadWorkers();
+  });
+
+  // Read URL param
+  const urlCat = new URLSearchParams(location.search).get('cat');
+  if (urlCat) {
+    activeCategory = urlCat;
+    document.querySelectorAll('.pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.cat === urlCat);
+    });
+  }
+
+  async function loadWorkers() {
+    const grid = document.getElementById('workers-grid');
+    const countEl = document.getElementById('result-count');
+    grid.innerHTML = `<div class="loader-wrap" style="grid-column:1/-1"><div class="loader"></div></div>`;
+
+    const search = document.getElementById('search-input').value.trim();
+    const available = document.getElementById('available-only').checked;
+
+    let qs = `all=false`;
+    if (activeCategory && activeCategory !== 'all') qs += `&category=${encodeURIComponent(activeCategory)}`;
+    if (search) qs += `&search=${encodeURIComponent(search)}`;
+    if (available) qs += `&available=true`;
+
+    try {
+      let workers = await apiFetch(`/helpers?${qs}`);
+
+      // Sort
+      const sort = document.getElementById('sort-by').value;
+      if (sort === 'price') workers.sort((a,b) => (a.hourlyRate||0) - (b.hourlyRate||0));
+      else if (sort === 'jobs') workers.sort((a,b) => (b.completedJobs||0) - (a.completedJobs||0));
+      else workers.sort((a,b) => (b.rating||0) - (a.rating||0));
+
+      countEl.textContent = `${workers.length} worker(s) found`;
+
+      if (!workers.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div class="icon">🔍</div>
+            <h3>No workers found</h3>
+            <p>Try a different search or <button class="btn btn-outline btn-sm" onclick="getAISuggestions('${activeCategory !== 'all' ? activeCategory : 'general'}')">🤖 Ask AI for Help</button></p>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = workers.map(w => buildWorkerCard(w)).join('');
+    } catch (err) {
+      countEl.textContent = 'Error loading workers';
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">⚠️</div><h3>Backend Offline</h3><p>Run: <code style="background:rgba(255,255,255,.1);padding:.2rem .5rem;border-radius:4px">node server/index.js</code></p></div>`;
+    }
+  }
+
+  // Enter key search
+  document.getElementById('search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loadWorkers();
+  });
+
+  loadWorkers();
+</script>
+</body>
+</html>

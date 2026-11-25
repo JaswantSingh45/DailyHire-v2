@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel – DailyHire</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-brand"><div class="logo-icon">⚡</div> DailyHire <span class="admin-label">ADMIN</span></a>
+      <div class="admin-nav-actions">
+        <a href="../index.html" class="btn btn-ghost btn-sm">View site</a>
+        <button class="btn btn-outline btn-sm" type="button" onclick="logout()">Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="admin-shell container">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-heading">
+        <span class="admin-shield">🛡️</span>
+        <div><strong>Admin Panel</strong><small>Platform management</small></div>
+      </div>
+      <nav class="admin-menu" aria-label="Admin sections">
+        <button class="active" type="button" data-panel-target="overview">📊 Overview</button>
+        <button type="button" data-panel-target="pending">⏳ Verification Queue <span id="pending-count" class="admin-count">0</span></button>
+        <button type="button" data-panel-target="helpers">👷 Helpers</button>
+        <button type="button" data-panel-target="users">👥 Customers</button>
+        <button type="button" data-panel-target="bookings">📋 Bookings</button>
+        <button type="button" data-panel-target="add-helper">➕ Add Helper</button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <strong id="admin-name">Administrator</strong>
+        <span id="admin-email">admin@dailyhire.com</span>
+      </div>
+    </aside>
+
+    <section class="admin-content">
+      <div class="admin-toolbar">
+        <div>
+          <p class="admin-eyebrow">DAILYHIRE CONTROL CENTER</p>
+          <h1 id="panel-title">Overview</h1>
+        </div>
+        <button class="btn btn-outline btn-sm" id="refresh-admin" type="button">↻ Refresh</button>
+      </div>
+      <div id="admin-message" class="admin-message hidden" role="status"></div>
+      <div id="admin-loading" class="admin-loading">Loading admin data…</div>
+
+      <section class="admin-panel active" id="panel-overview">
+        <div class="admin-stats">
+          <article class="admin-stat"><span>Customers</span><strong id="stat-users">—</strong><small>Registered accounts</small></article>
+          <article class="admin-stat"><span>Helpers</span><strong id="stat-helpers">—</strong><small>Worker profiles</small></article>
+          <article class="admin-stat"><span>Pending verification</span><strong id="stat-pending">—</strong><small>Awaiting review</small></article>
+          <article class="admin-stat"><span>Bookings</span><strong id="stat-bookings">—</strong><small>All requests</small></article>
+          <article class="admin-stat"><span>Revenue</span><strong id="stat-revenue">—</strong><small>Completed payments</small></article>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-heading"><div><h2>Recent bookings</h2><p>Latest activity on the platform</p></div><button class="admin-link" type="button" data-panel-target="bookings">View all →</button></div>
+          <div class="admin-table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Helper</th><th>Service</th><th>Status</th></tr></thead><tbody id="recent-bookings"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-pending">
+        <div class="admin-card">
+          <div class="admin-card-heading"><div><h2>Verification queue</h2><p>Review and approve helper applications</p></div></div>
+          <div class="admin-table-wrap"><table><thead><tr><th>Helper</th><th>Profession</th><th>Phone</th><th>Government ID</th><th>Proof</th><th>Applied</th><th>Actions</th></tr></thead><tbody id="pending-helpers"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-helpers">
+        <div class="admin-card">
+          <div class="admin-card-heading"><div><h2>Helper profiles</h2><p>Manage verification and helper records</p></div></div>
+          <div class="admin-table-wrap"><table><thead><tr><th>Helper</th><th>Profession</th><th>Rate</th><th>Status</th><th>Actions</th></tr></thead><tbody id="helpers-list"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-users">
+        <div class="admin-card">
+          <div class="admin-card-heading"><div><h2>Customer accounts</h2><p>Registered customers and employers</p></div></div>
+          <div class="admin-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-list"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-bookings">
+        <div class="admin-card">
+          <div class="admin-card-heading"><div><h2>Bookings</h2><p>Review requests and update their status</p></div></div>
+          <div class="admin-table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Helper</th><th>Service</th><th>Price</th><th>Status</th><th>Update</th></tr></thead><tbody id="bookings-list"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-add-helper">
+        <div class="admin-card admin-form-card">
+          <div class="admin-card-heading"><div><h2>Add helper profile</h2><p>Create a worker profile for the platform</p></div></div>
+          <form id="add-helper-form" class="admin-form">
+            <label>Full name<input name="name" required maxlength="100" /></label>
+            <label>Profession<input name="profession" required maxlength="80" placeholder="e.g. Plumber" /></label>
+            <label>Hourly rate (₹)<input name="hourlyRate" type="number" min="1" step="1" value="85" required /></label>
+            <label>Phone<input name="phone" type="tel" maxlength="30" /></label>
+            <label class="admin-form-wide">Bio<textarea name="bio" rows="3" maxlength="500"></textarea></label>
+            <label class="admin-checkbox admin-form-wide"><input name="verified" type="checkbox" checked /> Mark as verified</label>
+            <button class="btn btn-primary" type="submit">Create helper</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

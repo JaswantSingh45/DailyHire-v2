@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – DailyHire</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column">
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-brand"><div class="logo-icon">⚡</div> DailyHire</a>
+    <div></div>
+    <a href="login.html" style="font-size:.9rem;color:var(--text-secondary)">Already a member? <span style="color:var(--accent-neon)">Login →</span></a>
+  </div>
+</nav>
+
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:6rem 1.5rem 2rem">
+  <div style="width:100%;max-width:520px">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div style="font-size:2.5rem;margin-bottom:.75rem">⚡</div>
+      <h2>Create Your Account</h2>
+      <p>Join DailyHire as a customer or daily worker</p>
+    </div>
+
+    <div id="error-banner" class="hidden" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:1rem;margin-bottom:1.25rem;font-size:.9rem;color:#fca5a5"></div>
+
+    <div class="card">
+      <!-- Account type -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.75rem">
+        <div class="role-option" id="role-customer" onclick="selectRole('customer')" style="border:2px solid var(--accent-violet);border-radius:12px;padding:1rem;cursor:pointer;text-align:center;background:rgba(124,58,237,.1)">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">👤</div>
+          <div style="font-weight:600;color:var(--text-primary);font-size:.9rem">Customer</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Hire workers</div>
+        </div>
+        <div class="role-option" id="role-helper" onclick="selectRole('helper')" style="border:2px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;text-align:center">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">👷</div>
+          <div style="font-weight:600;color:var(--text-primary);font-size:.9rem">Daily Worker</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Get hired</div>
+        </div>
+      </div>
+      <input type="hidden" id="selected-role" value="customer" />
+
+      <form id="signup-form" style="display:flex;flex-direction:column;gap:1.25rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" id="firstName" class="form-input" placeholder="Ravi" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" id="lastName" class="form-input" placeholder="Kumar" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="phone" class="form-input" placeholder="+91 9876543210" />
+        </div>
+
+        <!-- Worker-only fields -->
+        <div id="worker-fields" class="hidden">
+          <div style="display:flex;flex-direction:column;gap:1.25rem">
+            <div class="form-group">
+              <label class="form-label">Your Profession</label>
+              <select id="profession" class="form-select">
+                <option value="">Select your skill…</option>
+                <option>Plumber</option><option>Electrician</option>
+                <option>Carpenter</option><option>Cleaner</option>
+                <option>Painter</option><option>Driver</option>
+                <option>Gardener</option><option>Cook</option>
+                <option>Security Guard</option><option>AC Technician</option>
+                <option>Mechanic</option><option>Mason</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Years of Experience</label>
+              <select id="experience" class="form-select">
+                <option>Less than 1 year</option>
+                <option>1-2 years</option><option>3-5 years</option>
+                <option>5-10 years</option><option>10+ years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hourly Rate (₹)</label>
+              <input type="number" id="hourlyRate" class="form-input" placeholder="80" min="50" max="1000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="govIdType">Government ID Type</label>
+              <select id="govIdType" class="form-select">
+                <option value="">Select ID type…</option>
+                <option>Aadhaar</option><option>PAN</option><option>Voter ID</option>
+                <option>Driving Licence</option><option>Other Government ID</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="govIdNumber">Government ID Number</label>
+              <input type="text" id="govIdNumber" class="form-input" maxlength="80" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="govIdProof">Upload ID proof</label>
+              <input type="file" id="govIdProof" class="form-input" accept="image/jpeg,image/png,image/webp,application/pdf" />
+              <small style="color:var(--text-muted)">Image or PDF, up to 5 MB. Admin will review it before your account is activated.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position:relative">
+            <input type="password" id="password" class="form-input" placeholder="Min. 6 characters" required minlength="6" />
+            <button type="button" onclick="togglePwd()" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted)">👁</button>
+          </div>
+        </div>
+
+        <label style="display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;font-size:.85rem;color:var(--text-secondary)">
+          <input type="checkbox" id="agree" required style="margin-top:.15rem;accent-color:var(--accent-violet)" />
+          I agree to the <a href="#" style="margin:0 .25rem">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="signup-btn">
+          Create Account →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="../js/app.js"></script>
+<script>
+  function selectRole(role) {
+    document.getElementById('selected-role').value = role;
+    ['customer','helper'].forEach(r => {
+      const el = document.getElementById('role-'+r);
+      if (r === role) {
+        el.style.borderColor = 'var(--accent-violet)';
+        el.style.background = 'rgba(124,58,237,.1)';
+      } else {
+        el.style.borderColor = 'var(--border)';
+        el.style.background = 'transparent';
+      }
+    });
+    const wf = document.getElementById('worker-fields');
+    wf.classList.toggle('hidden', role !== 'helper');
+    ['govIdType', 'govIdNumber', 'govIdProof'].forEach((id) => {
+      document.getElementById(id).required = role === 'helper';
+    });
+  }
+
+  function readIdProof(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === 'string'
+        ? resolve(reader.result)
+        : reject(new Error('Could not read the ID proof file.'));
+      reader.onerror = () => reject(new Error('Could not read the ID proof file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function togglePwd() {
+    const p = document.getElementById('password');
+    p.type = p.type === 'password' ? 'text' : 'password';
+  }
+
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('signup-btn');
+    const errBanner = document.getElementById('error-banner');
+    errBanner.classList.add('hidden');
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+
+    const role = document.getElementById('selected-role').value;
+    const payload = {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName: document.getElementById('lastName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+      phone: document.getElementById('phone').value.trim(),
+      accountType: role,
+    };
+    if (role === 'helper') {
+      payload.profession = document.getElementById('profession').value;
+      payload.experience = document.getElementById('experience').value;
+      payload.hourlyRate = Number(document.getElementById('hourlyRate').value) || 80;
+    }
+
+    try {
+      if (role === 'helper') {
+        const proofFile = document.getElementById('govIdProof').files[0];
+        if (!proofFile) throw new Error('Please upload your government ID proof.');
+        if (proofFile.size > 5 * 1024 * 1024) throw new Error('ID proof must be 5 MB or smaller.');
+        payload.govIdType = document.getElementById('govIdType').value;
+        payload.govIdNumber = document.getElementById('govIdNumber').value.trim();
+        payload.govIdProofUrl = await readIdProof(proofFile);
+      }
+
+      const data = await apiFetch('/auth/signup', { method: 'POST', body: JSON.stringify(payload) });
+      if (role === 'helper') {
+        Auth.clear();
+        showToast('Your application is submitted. You can log in after admin verification.', 'info');
+        setTimeout(() => window.location.href = 'login.html?review=pending', 1200);
+        return;
+      }
+
+      Auth.set(data.user);
+      Auth.setToken(data.token);
+      showToast(`Welcome to DailyHire, ${data.user.firstName}! 🎉`, 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 1200);
+    } catch (err) {
+      errBanner.textContent = '❌ ' + err.message;
+      errBanner.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Create Account →';
+    }
+  });
+</script>
+</body>
+</html>

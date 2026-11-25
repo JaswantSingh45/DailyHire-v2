@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – DailyHire</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-brand"><div class="logo-icon">⚡</div> DailyHire</a>
+    <ul class="nav-links">
+      <li><a href="explore.html">Find Workers</a></li>
+    </ul>
+    <div class="nav-actions" id="nav-actions"></div>
+  </div>
+</nav>
+
+<div style="padding-top:5rem">
+  <div class="container">
+    <div class="dashboard-layout" style="padding:2rem 0">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+          <div id="dash-avatar" style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent-violet),var(--accent-orange));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1.2rem">?</div>
+          <div>
+            <div id="dash-name" style="font-weight:700;color:var(--text-primary)">Loading…</div>
+            <div id="dash-role" style="font-size:.8rem;color:var(--accent-neon)">Customer</div>
+          </div>
+        </div>
+        <ul class="sidebar-nav" id="sidebar-nav">
+          <li><a href="#" class="active" onclick="showPanel('overview', this)"><span class="sidebar-icon">📊</span> Overview</a></li>
+          <li><a href="#" onclick="showPanel('bookings', this)"><span class="sidebar-icon">📋</span> My Bookings</a></li>
+          <li><a href="#" onclick="showPanel('profile', this)"><span class="sidebar-icon">👤</span> Profile</a></li>
+          <li><a href="#" onclick="showPanel('notifications', this)"><span class="sidebar-icon">🔔</span> Notifications <span id="notif-badge" class="badge badge-ai" style="margin-left:auto;padding:.15rem .5rem;font-size:.7rem"></span></a></li>
+        </ul>
+
+        <!-- Worker availability toggle (shown for workers) -->
+        <div id="availability-section" class="hidden" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+          <label class="form-label" style="margin-bottom:.75rem;display:block">My Availability</label>
+          <label class="toggle-switch">
+            <input type="checkbox" class="toggle-input" id="avail-toggle" checked onchange="toggleAvailability(this.checked)" />
+            <div class="toggle-slider"></div>
+            <span id="avail-label" style="font-size:.9rem;color:var(--text-secondary)">Available</span>
+          </label>
+        </div>
+
+        <div style="margin-top:auto;padding-top:2rem">
+          <button class="btn btn-ghost btn-block" onclick="logout()" style="justify-content:flex-start;gap:.75rem">
+            🚪 Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main style="min-height:calc(100vh - 9rem)">
+        <!-- Overview Panel -->
+        <div id="panel-overview" class="tab-panel active">
+          <h2 style="margin-bottom:1.75rem">Dashboard Overview</h2>
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-box stat-icon-violet">📋</div>
+              <div class="stat-data"><div class="value" id="stat-total">—</div><div class="label">Total Bookings</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box stat-icon-cyan">⏳</div>
+              <div class="stat-data"><div class="value" id="stat-pending">—</div><div class="label">Pending</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box stat-icon-green">✅</div>
+              <div class="stat-data"><div class="value" id="stat-done">—</div><div class="label">Completed</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box stat-icon-orange">❌</div>
+              <div class="stat-data"><div class="value" id="stat-cancelled">—</div><div class="label">Cancelled</div></div>
+            </div>
+          </div>
+
+          <!-- AI Tips Card -->
+          <div class="ai-suggestion-box" style="margin-bottom:1.5rem">
+            <div class="ai-header">
+              <div class="ai-icon">🤖</div>
+              <div>
+                <div class="ai-title">AI Hiring Tips</div>
+                <div class="ai-subtitle">Smart suggestions to get better results</div>
+              </div>
+            </div>
+            <ul class="ai-tips" id="ai-tips-dash">
+              <li class="pulse">Loading AI tips…</li>
+            </ul>
+          </div>
+
+          <h3 style="margin-bottom:1rem">Recent Bookings</h3>
+          <div id="recent-bookings"><div class="loader-wrap"><div class="loader"></div></div></div>
+        </div>
+
+        <!-- Bookings Panel -->
+        <div id="panel-bookings" class="tab-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem">
+            <h2>My Bookings</h2>
+            <a href="explore.html" class="btn btn-primary btn-sm">+ New Booking</a>
+          </div>
+          <div class="tabs" id="booking-tabs">
+            <button class="tab-btn active" onclick="filterBookings('all', this)">All</button>
+            <button class="tab-btn" onclick="filterBookings('pending', this)">Pending</button>
+            <button class="tab-btn" onclick="filterBookings('confirmed', this)">Confirmed</button>
+            <button class="tab-btn" onclick="filterBookings('completed', this)">Completed</button>
+            <button class="tab-btn" onclick="filterBookings('cancelled', this)">Cancelled</button>
+          </div>
+          <div id="bookings-list"><div class="loader-wrap"><div class="loader"></div></div></div>
+        </div>
+
+        <!-- Profile Panel -->
+        <div id="panel-profile" class="tab-panel">
+          <h2 style="margin-bottom:1.75rem">My Profile</h2>
+          <div class="profile-banner"></div>
+          <div class="card" style="border-radius:0 0 var(--radius-lg) var(--radius-lg);padding-top:3rem;border-top:none">
+            <div class="profile-avatar-wrap" id="profile-avatar">👤</div>
+            <div id="profile-details" style="margin-top:1rem">
+              <div class="loader-wrap"><div class="loader"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div id="panel-notifications" class="tab-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem">
+            <h2>Notifications</h2>
+            <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notifs-list"><div class="loader-wrap"><div class="loader"></div></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div id="conversation-modal" class="modal-overlay" aria-hidden="true">
+  <div class="modal conversation-modal">
+    <button class="modal-close" type="button" aria-label="Close conversation" onclick="closeConversation()">✕</button>
+    <h2 id="conversation-title" style="margin-bottom:.35rem">Conversation</h2>
+    <p id="conversation-subtitle" style="margin-bottom:1rem"></p>
+    <div id="conversation-messages" class="conversation-messages"></div>
+    <form id="conversation-form" class="conversation-form">
+      <textarea name="content" class="form-textarea" maxlength="2000" rows="2" placeholder="Write a message…" required></textarea>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="../js/app.js"></script>
+<script>
+  let user = null;
+  let allBookings = [];
+  let currentFilter = 'all';
+  let activeConversation = null;
+  let conversationPoll = null;
+
+  async function initDashboard() {
+    const storedUser = Auth.get();
+    if (!storedUser) { window.location.href = 'login.html'; return; }
+    try {
+      user = { ...storedUser, ...await apiFetch('/auth/me') };
+      Auth.set(user);
+    } catch {
+      Auth.clear();
+      window.location.replace('login.html');
+      return;
+    }
+
+    if (user.accountType === 'helper' && user.verificationStatus !== 'verified') {
+      Auth.clear();
+      window.location.replace('login.html?review=pending');
+      return;
+    }
+
+    // Update sidebar
+    document.getElementById('dash-avatar').textContent = (user.firstName || 'U').charAt(0).toUpperCase();
+    document.getElementById('dash-name').textContent = `${user.firstName} ${user.lastName || ''}`.trim();
+    document.getElementById('dash-role').textContent = user.accountType === 'helper' ? '👷 Daily Worker' : '👤 Customer';
+
+    if (user.accountType === 'helper') {
+      document.getElementById('availability-section').classList.remove('hidden');
+    }
+
+    loadOverview();
+    loadNotifications();
+  }
+
+  async function loadOverview() {
+    await loadBookings();
+    renderStats();
+    renderRecentBookings(allBookings.slice(0,4));
+    loadAITips();
+  }
+
+  async function loadBookings() {
+    try {
+      allBookings = await apiFetch('/bookings');
+    } catch (error) {
+      showToast(error.message || 'Could not load your bookings.', 'error');
+      allBookings = [];
+    }
+    renderBookingList(allBookings);
+  }
+
+  function renderStats() {
+    document.getElementById('stat-total').textContent = allBookings.length;
+    document.getElementById('stat-pending').textContent = allBookings.filter(b => b.status === 'pending').length;
+    document.getElementById('stat-done').textContent = allBookings.filter(b => b.status === 'completed').length;
+    document.getElementById('stat-cancelled').textContent = allBookings.filter(b => b.status === 'cancelled').length;
+  }
+
+  function renderRecentBookings(bookings) {
+    const container = document.getElementById('recent-bookings');
+    if (!bookings.length) {
+      container.innerHTML = `<div class="empty-state"><div class="icon">📋</div><h3>No bookings yet</h3><p><a href="explore.html">Find a worker</a> to get started!</p></div>`;
+      return;
+    }
+    container.innerHTML = bookings.map(b => bookingItem(b)).join('');
+  }
+
+  function renderBookingList(bookings) {
+    const list = document.getElementById('bookings-list');
+    const filtered = currentFilter === 'all' ? bookings : bookings.filter(b => b.status === currentFilter);
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty-state"><div class="icon">📋</div><h3>No ${currentFilter === 'all' ? '' : currentFilter} bookings</h3></div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(b => bookingItem(b, true)).join('');
+  }
+
+  function bookingItem(b, withActions = false) {
+    const statusClass = { pending: 'status-pending', confirmed: 'status-confirmed', completed: 'status-completed', cancelled: 'status-cancelled' };
+    const isWorker = user.accountType === 'helper';
+    const name = isWorker ? b.customerName : b.helperName;
+    const bookingId = encodeURIComponent(String(b.id || b._id || ''));
+    let actionsHTML = '';
+    if (withActions && isWorker && b.status === 'pending') {
+      actionsHTML += `
+        <button class="btn btn-sm" onclick="updateStatus('${bookingId}','confirmed')">✓ Accept</button>
+        <button class="btn btn-sm" onclick="updateStatus('${bookingId}','cancelled')">✕ Decline</button>`;
+    } else if (withActions && isWorker && b.status === 'confirmed') {
+      actionsHTML += `<button class="btn btn-sm btn-primary" onclick="updateStatus('${bookingId}','completed')">Mark Complete</button>
+        <button class="btn btn-sm" onclick="updateStatus('${bookingId}','cancelled')">Cancel</button>`;
+    } else if (withActions && !isWorker && ['pending', 'confirmed'].includes(b.status)) {
+      actionsHTML += `<button class="btn btn-sm" onclick="updateStatus('${bookingId}','cancelled')">Cancel</button>`;
+    }
+    actionsHTML += `<button class="btn btn-sm btn-outline" onclick="openConversation('${bookingId}')">💬 Message</button>`;
+    return `
+    <div class="booking-item">
+      <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-violet),var(--accent-orange));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0">${(name||'?').charAt(0)}</div>
+      <div class="booking-info">
+        <div class="booking-name">${name || 'Unknown'}</div>
+        <div class="booking-service">${b.serviceName} · ${b.date} ${b.time || ''}</div>
+        <div style="font-size:.78rem;color:var(--text-muted)">₹${b.price} · ${b.address || 'No address'}</div>
+      </div>
+      <div class="booking-meta">
+        <span class="status-badge ${statusClass[b.status] || ''}">${b.status}</span>
+        ${actionsHTML}
+      </div>
+    </div>`;
+  }
+
+  async function updateStatus(id, status) {
+    try {
+      await apiFetch(`/bookings/${decodeURIComponent(id)}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      showToast(`Booking ${status}!`, 'success');
+      loadBookings();
+    } catch (err) { showToast(err.message, 'error'); }
+  }
+
+  function escapeChatText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[char]);
+  }
+
+  async function loadConversationMessages() {
+    if (!activeConversation) return;
+    try {
+      const data = await apiFetch(`/messages/${encodeURIComponent(activeConversation.id)}`);
+      const messages = data.messages || [];
+      const container = document.getElementById('conversation-messages');
+      container.innerHTML = messages.length ? messages.map((message) => `
+        <article class="conversation-message ${message.senderId === String(user.id || user._id) ? 'mine' : ''}">
+          <strong>${escapeChatText(message.senderName || 'User')}</strong>
+          <p>${escapeChatText(message.content)}</p>
+          <small>${escapeChatText(new Date(message.createdAt).toLocaleString())}</small>
+        </article>`).join('') : '<p class="conversation-empty">No messages yet. Start the conversation.</p>';
+      container.scrollTop = container.scrollHeight;
+    } catch (error) {
+      showToast(error.message || 'Could not load messages.', 'error');
+    }
+  }
+
+  function openConversation(encodedId) {
+    const id = decodeURIComponent(encodedId);
+    const booking = allBookings.find((item) => String(item.id || item._id) === id);
+    if (!booking) {
+      showToast('Booking not found. Refresh your bookings and try again.', 'error');
+      return;
+    }
+    activeConversation = { id };
+    const otherParty = user.accountType === 'helper' ? booking.customerName : booking.helperName;
+    document.getElementById('conversation-title').textContent = `Chat with ${otherParty || 'your booking partner'}`;
+    document.getElementById('conversation-subtitle').textContent = `${booking.serviceName} · ${booking.date}`;
+    document.getElementById('conversation-modal').classList.add('open');
+    document.getElementById('conversation-modal').setAttribute('aria-hidden', 'false');
+    loadConversationMessages();
+    clearInterval(conversationPoll);
+    conversationPoll = setInterval(loadConversationMessages, 5000);
+  }
+
+  function closeConversation() {
+    activeConversation = null;
+    clearInterval(conversationPoll);
+    document.getElementById('conversation-modal').classList.remove('open');
+    document.getElementById('conversation-modal').setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('conversation-modal').addEventListener('click', (event) => {
+    if (event.target.id === 'conversation-modal') closeConversation();
+  });
+  document.getElementById('conversation-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!activeConversation) return;
+    const form = event.currentTarget;
+    const input = form.elements.content;
+    const content = input.value.trim();
+    if (!content) return;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      await apiFetch('/messages', {
+        method: 'POST',
+        body: JSON.stringify({ bookingId: activeConversation.id, content }),
+      });
+      input.value = '';
+      await loadConversationMessages();
+    } catch (error) {
+      showToast(error.message || 'Could not send message.', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  function filterBookings(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll('#booking-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBookingList(allBookings);
+  }
+
+  async function loadNotifications() {
+    const uid = user._id || user.id;
+    try {
+      const notifs = await apiFetch(`/notifications?userId=${uid}`);
+      const unread = notifs.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      badge.textContent = unread > 0 ? unread : '';
+      badge.style.display = unread > 0 ? 'inline-flex' : 'none';
+
+      const container = document.getElementById('notifs-list');
+      if (!notifs.length) {
+        container.innerHTML = `<div class="empty-state"><div class="icon">🔔</div><h3>No notifications</h3></div>`;
+        return;
+      }
+      container.innerHTML = notifs.map(n => `
+        <div class="booking-item" style="${!n.read ? 'border-left:3px solid var(--accent-violet)':''}" onclick="markRead('${n._id || n.id}',this)">
+          <div style="font-size:1.5rem">${n.type === 'booking' ? '📋' : n.type === 'payment' ? '💳' : '🔔'}</div>
+          <div class="booking-info">
+            <div class="booking-name">${n.title}</div>
+            <div class="booking-service">${n.message}</div>
+          </div>
+          ${!n.read ? '<span class="badge badge-ai" style="flex-shrink:0">New</span>' : ''}
+        </div>`).join('');
+    } catch {}
+  }
+
+  async function markRead(id, el) {
+    try {
+      await apiFetch(`/notifications/${id}/read`, { method: 'PATCH' });
+      el.style.borderLeft = 'none';
+      const badge = el.querySelector('.badge');
+      if (badge) badge.remove();
+    } catch {}
+  }
+
+  async function markAllRead() {
+    const uid = user._id || user.id;
+    try {
+      await apiFetch(`/notifications/mark-all-read`, { method: 'PATCH', body: JSON.stringify({ userId: uid }) });
+      loadNotifications();
+    } catch {}
+  }
+
+  async function loadAITips() {
+    try {
+      const data = await apiFetch('/ai/tips');
+      const tips = data.tips.slice(0, 4);
+      document.getElementById('ai-tips-dash').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+    } catch {
+      document.getElementById('ai-tips-dash').innerHTML = `<li>📅 Book workers 24 hours in advance for better availability.</li><li>⭐ Check ratings and reviews before confirming.</li>`;
+    }
+  }
+
+  function showPanel(panel, link) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-'+panel).classList.add('active');
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    if (link) link.classList.add('active');
+    if (panel === 'bookings') renderBookingList(allBookings);
+    if (panel === 'profile') renderProfile();
+    if (panel === 'notifications') loadNotifications();
+    return false;
+  }
+
+  function renderProfile() {
+    if (!user) return;
+    document.getElementById('profile-details').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" value="${user.firstName || ''}" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" value="${user.lastName || ''}" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" value="${user.email || ''}" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" value="${user.phone || 'Not set'}" readonly />
+        </div>
+        ${user.accountType === 'helper' ? `
+        <div class="form-group">
+          <label class="form-label">Profession</label>
+          <input class="form-input" value="${user.profession || ''}" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hourly Rate</label>
+          <input class="form-input" value="₹${user.hourlyRate || 0}/hr" readonly />
+        </div>` : ''}
+      </div>
+      <div style="margin-top:1.5rem">
+        <span class="badge badge-${user.verificationStatus === 'verified' ? 'verified' : 'busy'}" style="font-size:.85rem">
+          ${user.verificationStatus === 'verified' ? '✓ Verified Account' : user.verificationStatus || 'Unverified'}
+        </span>
+      </div>`;
+  }
+
+  async function toggleAvailability(available) {
+    document.getElementById('avail-label').textContent = available ? 'Available' : 'Busy';
+    showToast(`Status set to ${available ? 'Available 🟢' : 'Busy 🔴'}`, available ? 'success' : 'info');
+  }
+
+  initDashboard();
+</script>
+</body>
+</html>

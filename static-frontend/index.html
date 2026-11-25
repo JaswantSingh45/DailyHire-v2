@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyHire – Hire Skilled Daily Workers Instantly</title>
+  <meta name="description" content="Connect with verified daily wage workers near you. Plumbers, electricians, cleaners & more. AI-powered recommendations when your preferred worker is busy." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="logo-icon">⚡</div>
+      DailyHire
+    </a>
+    <ul class="nav-links">
+      <li><a href="#categories">Services</a></li>
+      <li><a href="pages/explore.html">Find Workers</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="pages/about.html">About</a></li>
+    </ul>
+    <div class="nav-actions" id="nav-actions">
+      <a href="pages/login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="pages/signup.html" class="btn btn-primary btn-sm">Sign Up Free</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#categories">Services</a>
+  <a href="pages/explore.html">Find Workers</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="pages/login.html">Login</a>
+  <a href="pages/signup.html">Get Started →</a>
+</div>
+
+<!-- ── Hero ───────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center" class="hero-grid-layout">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>✨</span> Version 2.0 · AI-Powered Platform
+        </div>
+        <h1 class="hero-title">
+          Hire <span class="gradient-text">Skilled Workers</span> for Daily Tasks
+        </h1>
+        <p class="hero-desc">
+          Connect with verified plumbers, electricians, cleaners & more near you. 
+          Our AI finds the best alternatives when your preferred worker is unavailable.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/explore.html" class="btn btn-primary btn-lg">
+            🔍 Find Workers Now
+          </a>
+          <a href="pages/signup.html" class="btn btn-orange btn-lg">
+            Become a Worker →
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Verified Workers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Jobs Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4.8★</div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+      <!-- Hero Visual -->
+      <div style="position:relative;display:flex;justify-content:center" class="hero-visual">
+        <div style="width:380px;height:460px;background:var(--bg-card);border:1px solid var(--border);border-radius:28px;padding:1.5rem;box-shadow:0 32px 80px rgba(0,0,0,0.5);position:relative;overflow:hidden">
+          <!-- Card glow -->
+          <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(124,58,237,.2),transparent 70%);pointer-events:none"></div>
+          
+          <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">🤖 AI Suggestion</div>
+          
+          <!-- AI Box preview -->
+          <div style="background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(249,115,22,.07));border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:1.25rem;margin-bottom:1.25rem">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+              <div style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#f97316);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem">🤖</div>
+              <div>
+                <div style="font-weight:700;font-size:.9rem;color:var(--text-primary)">AI Found 3 Alternatives</div>
+                <div style="font-size:.75rem;color:var(--text-secondary)">Plumber is busy → Similar workers nearby</div>
+              </div>
+            </div>
+            <div style="font-size:.8rem;color:var(--accent-neon);background:rgba(168,85,247,.1);padding:.5rem .75rem;border-radius:8px;border-left:3px solid var(--accent-violet)">
+              ⭐ Top pick: Ramesh Kumar · 4.9★ · 2.1km away
+            </div>
+          </div>
+
+          <!-- Worker mini-cards -->
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.85rem;background:var(--bg-elevated);border-radius:12px;border:1px solid var(--border)">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0">R</div>
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:.85rem;color:var(--text-primary)">Ramesh Kumar</div>
+                <div style="font-size:.75rem;color:var(--text-muted)">Pipe Fitter · ★4.9 · ₹90/hr</div>
+              </div>
+              <span style="font-size:.7rem;background:rgba(34,197,94,.15);color:#22c55e;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(34,197,94,.3)">● Live</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.85rem;background:var(--bg-elevated);border-radius:12px;border:1px solid var(--border)">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f97316,#a855f7);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0">S</div>
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:.85rem;color:var(--text-primary)">Suresh Verma</div>
+                <div style="font-size:.75rem;color:var(--text-muted)">Plumber · ★4.7 · ₹85/hr</div>
+              </div>
+              <span style="font-size:.7rem;background:rgba(34,197,94,.15);color:#22c55e;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(34,197,94,.3)">● Live</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.85rem;background:var(--bg-elevated);border-radius:12px;border:1px solid var(--border)">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#22c55e);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0">M</div>
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:.85rem;color:var(--text-primary)">Mohan Singh</div>
+                <div style="font-size:.75rem;color:var(--text-muted)">Sanitation · ★4.6 · ₹75/hr</div>
+              </div>
+              <span style="font-size:.7rem;background:rgba(34,197,94,.15);color:#22c55e;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(34,197,94,.3)">● Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating badge -->
+        <div style="position:absolute;bottom:-1rem;left:-1rem;background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:.85rem 1.25rem;box-shadow:0 8px 32px rgba(0,0,0,.4);display:flex;align-items:center;gap:.75rem">
+          <div style="font-size:1.5rem">⚡</div>
+          <div>
+            <div style="font-weight:700;font-size:.9rem;color:var(--text-primary)">Instant Match</div>
+            <div style="font-size:.75rem;color:var(--text-muted)">AI finds workers in &lt;5 sec</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ──────────────────────────────────────────── -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Service Categories</span>
+      <h2>Find Workers for <span class="gradient-text">Any Task</span></h2>
+      <p>Browse 12+ categories of skilled professionals available near you</p>
+    </div>
+    <div class="category-grid">
+      <a href="pages/explore.html?cat=plumber" class="category-card">
+        <div class="category-icon">🔧</div>
+        <div class="category-name">Plumber</div>
+      </a>
+      <a href="pages/explore.html?cat=electrician" class="category-card">
+        <div class="category-icon">⚡</div>
+        <div class="category-name">Electrician</div>
+      </a>
+      <a href="pages/explore.html?cat=carpenter" class="category-card">
+        <div class="category-icon">🪵</div>
+        <div class="category-name">Carpenter</div>
+      </a>
+      <a href="pages/explore.html?cat=cleaner" class="category-card">
+        <div class="category-icon">🧹</div>
+        <div class="category-name">Cleaner</div>
+      </a>
+      <a href="pages/explore.html?cat=painter" class="category-card">
+        <div class="category-icon">🎨</div>
+        <div class="category-name">Painter</div>
+      </a>
+      <a href="pages/explore.html?cat=driver" class="category-card">
+        <div class="category-icon">🚗</div>
+        <div class="category-name">Driver</div>
+      </a>
+      <a href="pages/explore.html?cat=gardener" class="category-card">
+        <div class="category-icon">🌿</div>
+        <div class="category-name">Gardener</div>
+      </a>
+      <a href="pages/explore.html?cat=cook" class="category-card">
+        <div class="category-icon">👨‍🍳</div>
+        <div class="category-name">Cook</div>
+      </a>
+      <a href="pages/explore.html?cat=security" class="category-card">
+        <div class="category-icon">🛡️</div>
+        <div class="category-name">Security</div>
+      </a>
+      <a href="pages/explore.html?cat=ac" class="category-card">
+        <div class="category-icon">❄️</div>
+        <div class="category-name">AC Technician</div>
+      </a>
+      <a href="pages/explore.html?cat=mechanic" class="category-card">
+        <div class="category-icon">🔩</div>
+        <div class="category-name">Mechanic</div>
+      </a>
+      <a href="pages/explore.html" class="category-card">
+        <div class="category-icon">➕</div>
+        <div class="category-name">View All</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI Feature Highlight ────────────────────────────────── -->
+<section class="section-sm" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <span class="badge badge-ai" style="margin-bottom:1.25rem;display:inline-flex">🤖 NEW: AI Feature</span>
+        <h2 style="margin-bottom:1rem">Worker Busy? <span class="gradient-text">AI Finds Alternatives</span></h2>
+        <p style="margin-bottom:1.5rem">When your preferred worker is unavailable, our smart AI engine instantly scans all available workers, matches them by skill similarity, rating, and distance — and suggests the best alternatives with detailed tips.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem">
+          <li style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="color:var(--accent-neon);font-size:1.1rem;flex-shrink:0">✓</span>
+            <span>Skill similarity matching across 50+ related professions</span>
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="color:var(--accent-neon);font-size:1.1rem;flex-shrink:0">✓</span>
+            <span>Real-time availability checking from live database</span>
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="color:var(--accent-neon);font-size:1.1rem;flex-shrink:0">✓</span>
+            <span>Smart tips on how to get the job done faster</span>
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="color:var(--accent-neon);font-size:1.1rem;flex-shrink:0">✓</span>
+            <span>Top-rated workers shown first with quality scoring</span>
+          </li>
+        </ul>
+        <button class="btn btn-primary btn-lg" onclick="getAISuggestions('plumber')">
+          🤖 Try AI Suggestion Demo
+        </button>
+      </div>
+      <!-- AI Demo Box -->
+      <div class="ai-suggestion-box" style="margin:0">
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <div class="ai-title">AI Worker Assistant</div>
+            <div class="ai-subtitle">Your plumber is busy right now</div>
+          </div>
+        </div>
+        <ul class="ai-tips">
+          <li>🤖 AI Suggestion: The plumber you requested is currently unavailable.</li>
+          <li>✅ Found 3 similar workers available right now near you.</li>
+          <li>⭐ Top pick: Ramesh Kumar has a 4.9 rating with 120 completed jobs.</li>
+          <li>🔍 Related skills: pipe fitter, sanitation, drainage</li>
+          <li>📅 Booking 24hrs in advance increases availability by 60%.</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <span class="badge badge-ai">🤖 AI Powered</span>
+          <span class="badge badge-verified">3 Alternatives Found</span>
+          <span class="badge badge-available">● Live Availability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Workers ────────────────────────────────────── -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Top Workers</span>
+      <h2>Highly Rated <span class="gradient-text">Professionals</span></h2>
+      <p>Book from our top-rated, verified daily wage workers</p>
+    </div>
+    <div class="workers-grid" id="featured-workers">
+      <div class="loader-wrap"><div class="loader"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="pages/explore.html" class="btn btn-outline btn-lg">View All Workers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ────────────────────────────────────────── -->
+<section class="section" id="how-it-works" style="background:var(--bg-secondary);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>How <span class="gradient-text">DailyHire</span> Works</h2>
+      <p>Get a verified worker at your door in 4 simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-icon">🔍</div>
+        <h3>Search Workers</h3>
+        <p>Search by skill, location, or availability. Filter by rating and price.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-icon">👤</div>
+        <h3>View Profiles</h3>
+        <p>Check verified profiles, ratings, reviews, and completed jobs.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-icon">📅</div>
+        <h3>Book & Confirm</h3>
+        <p>Select date, time & service. Worker gets instant notification.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-icon">⭐</div>
+        <h3>Rate & Review</h3>
+        <p>After the job, rate and review to help the community grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What Our <span class="gradient-text">Users Say</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:.75rem">★★★★★</div>
+        <p class="testimonial-text">"The AI suggestion feature is amazing! My plumber was busy and in seconds I got 3 alternatives. Booked one and the job was done within 2 hours!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priya Sharma</div>
+            <div class="testimonial-role">Homeowner, Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:.75rem">★★★★★</div>
+        <p class="testimonial-text">"As a daily worker, DailyHire changed my life. I get 3-4 bookings every day and the dashboard makes it easy to manage everything."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Ramesh Kumar</div>
+            <div class="testimonial-role">Plumber, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:.75rem">★★★★☆</div>
+        <p class="testimonial-text">"Super reliable platform. All workers are verified and professional. The booking tracking feature gives real peace of mind."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Amit Patel</div>
+            <div class="testimonial-role">Office Manager, Bangalore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ─────────────────────────────────────────────────── -->
+<section class="section-sm">
+  <div class="container">
+    <div style="text-align:center;padding:4rem;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(249,115,22,.07));border:1px solid rgba(124,58,237,.25);border-radius:28px">
+      <div style="font-size:3rem;margin-bottom:1rem">⚡</div>
+      <h2 style="margin-bottom:1rem">Ready to Get Started?</h2>
+      <p style="max-width:500px;margin:0 auto 2rem">Join 50,000+ customers who hire daily workers the smart way. Sign up free in 30 seconds.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="pages/signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+        <a href="pages/explore.html" class="btn btn-ghost btn-lg">Explore Workers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand" style="margin-bottom:.5rem;display:inline-flex">
+          <div class="logo-icon">⚡</div> DailyHire
+        </a>
+        <p>Connecting customers with skilled daily wage workers across India. AI-powered, verified, reliable.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="pages/explore.html">Find Workers</a></li>
+          <li><a href="pages/signup.html">Become a Worker</a></li>
+          <li><a href="pages/dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DailyHire v2.0 · Built with ❤️ in India</span>
+      <div style="display:flex;gap:1.5rem">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="js/app.js"></script>
+<script>
+  // Load featured workers
+  async function loadFeaturedWorkers() {
+    const container = document.getElementById('featured-workers');
+    try {
+      const workers = await apiFetch('/helpers?all=false');
+      if (!workers.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">👷</div><h3>No workers yet</h3><p>Be the first to <a href="pages/signup.html">register as a worker</a>.</p></div>`;
+        return;
+      }
+      container.innerHTML = workers.slice(0, 6).map(w => buildWorkerCard(w)).join('');
+    } catch (err) {
+      container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">⚠️</div><h3>Server offline</h3><p>Start the backend: <code>node server/index.js</code></p></div>`;
+    }
+  }
+  loadFeaturedWorkers();
+
+  // Responsive hero grid
+  function heroLayout() {
+    const grid = document.querySelector('.hero-grid-layout');
+    const visual = document.querySelector('.hero-visual');
+    if (!grid) return;
+    if (window.innerWidth < 900) {
+      grid.style.gridTemplateColumns = '1fr';
+      if (visual) visual.style.display = 'none';
+    } else {
+      grid.style.gridTemplateColumns = '1fr 1fr';
+      if (visual) visual.style.display = 'flex';
+    }
+  }
+  heroLayout();
+  window.addEventListener('resize', heroLayout);
+</script>
+</body>
+</html>
