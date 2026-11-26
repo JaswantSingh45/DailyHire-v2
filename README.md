@@ -59,7 +59,6 @@ DailyHire-v2/
 └── README.md
 ```
 
-
 ## Installation & Setup
 
 ### 1. Prerequisites
@@ -102,7 +101,7 @@ npm run dev
 ### 6. Open in Browser
 
 ```text
-http://localhost:5001/static-frontend/index.html
+https://dailyhire-v2.onrender.com
 ```
 
 ## Application Workflow
